@@ -1,6 +1,5 @@
 use bevy::prelude::*;
 
-pub const CUBE_CENTER: Vec3 = Vec3::new(0.0, 0.5, 0.0);
 const GROUND_HALF_SIZE: i32 = 10;
 
 pub fn spawn(
@@ -24,7 +23,7 @@ pub fn spawn(
             perceptual_roughness: 0.9,
             ..default()
         })),
-        Transform::from_translation(CUBE_CENTER),
+        Transform::from_xyz(1.5, 0.5, 0.0),
     ));
     commands.spawn((
         DirectionalLight {

@@ -6,7 +6,8 @@ use bevy::{
     window::PrimaryWindow,
 };
 
-use crate::scene::CUBE_CENTER;
+const GALLERY_FOCUS: Vec3 = Vec3::new(0.0, 0.4, 0.0);
+const START_DISTANCE: f32 = 12.0;
 
 const MIN_DISTANCE: f32 = 1.5;
 const MAX_DISTANCE: f32 = 40.0;
@@ -23,10 +24,10 @@ pub(super) struct OrbitCamera {
 impl Default for OrbitCamera {
     fn default() -> Self {
         Self {
-            focus: CUBE_CENTER,
-            yaw: 35.0_f32.to_radians(),
-            elevation: 25.0_f32.to_radians(),
-            distance: 6.0,
+            focus: GALLERY_FOCUS,
+            yaw: 10.0_f32.to_radians(),
+            elevation: 44.0_f32.to_radians(),
+            distance: START_DISTANCE,
         }
     }
 }
@@ -159,7 +160,7 @@ mod tests {
         app.update();
         let orbit = app.world().get::<OrbitCamera>(camera).unwrap();
         assert_ne!(orbit.yaw, OrbitCamera::default().yaw);
-        assert_eq!(orbit.focus, CUBE_CENTER);
+        assert_eq!(orbit.focus, GALLERY_FOCUS);
 
         let mut buttons = app.world_mut().resource_mut::<ButtonInput<MouseButton>>();
         buttons.release(MouseButton::Right);
@@ -167,15 +168,19 @@ mod tests {
         app.update();
         assert_ne!(
             app.world().get::<OrbitCamera>(camera).unwrap().focus,
-            CUBE_CENTER
+            GALLERY_FOCUS
         );
         app.world_mut()
             .resource_mut::<AccumulatedMouseMotion>()
             .delta = Vec2::ZERO;
 
         for (unit, y, expected) in [
-            (MouseScrollUnit::Line, 1.0, 6.0 * (-0.12_f32).exp()),
-            (MouseScrollUnit::Pixel, -40.0, 6.0),
+            (
+                MouseScrollUnit::Line,
+                1.0,
+                START_DISTANCE * (-0.12_f32).exp(),
+            ),
+            (MouseScrollUnit::Pixel, -40.0, START_DISTANCE),
         ] {
             app.world_mut().write_message(MouseWheel {
                 unit,
@@ -201,8 +206,8 @@ mod tests {
     fn reset_restores_the_default_view() {
         let default = OrbitCamera::default();
         let mut camera = OrbitCamera::default();
-        assert_eq!(camera.focus, CUBE_CENTER);
-        assert!(camera.transform().translation.y > CUBE_CENTER.y);
+        assert_eq!(camera.focus, GALLERY_FOCUS);
+        assert!(camera.transform().translation.y > GALLERY_FOCUS.y);
 
         camera.orbit(Vec2::new(215.0, 50.0));
         camera.pan(Vec2::new(100.0, -70.0));

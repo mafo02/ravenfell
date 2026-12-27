@@ -1,5 +1,8 @@
 mod camera;
 mod diagnostics;
+mod gallery;
+mod rock;
+mod rock_mesh;
 mod scene;
 
 use bevy::{diagnostic::FrameTimeDiagnosticsPlugin, prelude::*, window::WindowResizeConstraints};
@@ -21,10 +24,23 @@ fn main() {
         }))
         .add_plugins(FrameTimeDiagnosticsPlugin::default())
         .insert_resource(ClearColor(Color::srgb(0.13, 0.15, 0.17)))
-        .add_systems(Startup, (scene::spawn, camera::spawn, diagnostics::spawn))
+        .add_systems(
+            Startup,
+            (
+                scene::spawn,
+                gallery::spawn,
+                camera::spawn,
+                diagnostics::spawn,
+            ),
+        )
         .add_systems(
             Update,
-            (scene::draw_guides, camera::control, diagnostics::update),
+            (
+                scene::draw_guides,
+                camera::control,
+                (gallery::control, diagnostics::update_gallery).chain(),
+                diagnostics::update,
+            ),
         )
         .run();
 }

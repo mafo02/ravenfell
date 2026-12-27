@@ -2,11 +2,23 @@
 
 Ravenfell is an experimental fantasy world-building laboratory built with Rust and Bevy. Its focus is procedural asset generation and the incremental composition of those assets into a world.
 
-The project explores two generation pipelines:
+The project explores offline generation for assets that can be inspected and reused ahead of time, and runtime generation as the world is assembled or explored in Bevy. Where practical, the same seed, inputs, and generator version should reproduce the same result.
 
-- **Offline generation** produces assets ahead of time so they can be inspected, refined, and reused.
-- **Runtime generation** produces assets as the world is assembled or explored in Bevy.
+## Asset Lab
 
-Generation should be reproducible where practical. Given the same seed, inputs, and generator version, a run should produce the same result. This makes it easier to revisit a world, compare changes, and compose it one piece at a time.
+M0 provides a native 3D inspection window with a lit reference cube, a one-metre ground grid, coloured coordinate axes, and a smoothed FPS and application frame-time overlay.
 
-The repository currently contains a minimal Rust executable with Bevy declared as a dependency. The generation pipelines and world composition are project goals.
+Launch from the repository root with a stable Rust toolchain compatible with the lockfile. The scene uses built-in Bevy assets.
+
+```sh
+cargo run --locked
+```
+
+| Input | Action |
+| --- | --- |
+| Right mouse drag | Orbit around the current focus |
+| Middle mouse drag | Pan in the camera’s view plane |
+| Scroll up or down | Zoom in or out |
+| R | Restore the starting view |
+
+See the [M0 specification](docs/milestones/M0-asset-laboratory-bootstrap.md) for acceptance criteria and manual reproduction steps, and the [verification report](docs/milestones/M0-verification.md) for results.
